@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuju Miat Campus Directory</title>
+  <style>
+    :root {
+      --primary: #0b3d63;
+      --primary-light: #e6eef4;
+      --accent: #b8860b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f7f8fa;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.75rem 2rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .crest {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    header h1 { font-size: 1.4rem; font-weight: 600; letter-spacing: 0.3px; }
+    header p { font-size: 0.85rem; opacity: 0.8; }
+
+    /* ---------- Controls ---------- */
+    .toolbar {
+      max-width: 1150px;
+      margin: -1.4rem auto 0;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .search-box {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      padding: 0.9rem 1rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .search-box input {
+      flex: 1;
+      min-width: 220px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11,61,99,0.1);
+    }
+
+    /* ---------- Tabs ---------- */
+    .tabs {
+      max-width: 1150px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.5rem;
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-weight: 500;
+    }
+    .tab:hover { border-color: var(--primary); color: var(--primary); }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* ---------- Grid ---------- */
+    .grid {
+      max-width: 1150px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .entry {
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.3rem;
+      transition: box-shadow 0.15s, transform 0.15s;
+      border-top: 3px solid var(--primary);
+    }
+    .entry:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+    .entry h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+      color: var(--primary);
+    }
+    .entry .role {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+    .entry .meta {
+      font-size: 0.85rem;
+      color: #374151;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .entry .meta a { color: var(--primary); text-decoration: none; }
+    .entry .meta a:hover { text-decoration: underline; }
+    .entry .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+      margin-top: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      background: #fff;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+    }
+    .count {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="crest">TM</div>
+      <div>
+        <h1>Tuju Miat Campus Directory</h1>
+        <p>Find people, places, and clubs across campus</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <input id="search" type="search" placeholder="Search by name, role, or department…" />
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="">All</button>
+    <button class="tab" data-cat="Faculty">Faculty</button>
+    <button class="tab" data-cat="Staff">Staff</button>
+    <button class="tab" data-cat="Facility">Facilities</button>
+    <button class="tab" data-cat="Club">Clubs</button>
+  </div>
+
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+
+  <footer>&copy; 2026 Tuju Miat Campus Directory. All rights reserved.</footer>
+
+  <script>
+    /* =====================================================
+       EDIT YOUR DATA HERE
+       Each entry needs: name, role, department, email, phone, category
+       category must be one of: "Faculty", "Staff", "Facility", "Club"
+       Leave email or phone blank ("") if not applicable.
+    ===================================================== */
+    const entries = [
+      // ---- Faculty ----
+      { name: "Dr. Aisha Rahman", role: "Dean, Faculty of Science", department: "Science", email: "aisha@tujumiat.edu", phone: "+60 12-345 6789", category: "Faculty" },
+      { name: "Mr. Daniel Lim", role: "Lecturer, Computer Science", department: "Computing", email: "daniel@tujumiat.edu", phone: "+60 12-987 6543", category: "Faculty" },
+      { name: "Dr. Siti Aminah", role: "Head, Faculty of Engineering", department: "Engineering", email: "siti@tujumiat.edu", phone: "+60 13-222 4455", category: "Faculty" },
+      { name: "Prof. Kumar Raj", role: "Professor, Business School", department: "Business", email: "kumar@tujumiat.edu", phone: "+60 14-111 2233", category: "Faculty" },
+
+      // ---- Staff ----
+      { name: "Ms. Priya Nair", role: "Student Affairs Officer", department: "Administration", email: "priya@tujumiat.edu", phone: "+60 11-222 3344", category: "Staff" },
+      { name: "Mr. John Tan", role: "IT Support Specialist", department: "IT Services", email: "john@tujumiat.edu", phone: "+60 12-777 8899", category: "Staff" },
+      { name: "Ms. Farah Ismail", role: "Library Coordinator", department: "Library", email: "farah@tujumiat.edu", phone: "+60 13-555 6677", category: "Staff" },
+
+      // ---- Facilities ----
+      { name: "Main Library", role: "Open Mon–Fri, 8am–10pm", department: "Building A", email: "library@tujumiat.edu", phone: "+60 3-1234 5678", category: "Facility" },
+      { name: "Engineering Lab 3", role: "Specialized lab", department: "Building C, Level 2", email: "labs@tujumiat.edu", phone: "", category: "Facility" },
+      { name: "Cafeteria Central", role: "Food court", department: "Building A, Ground Floor", email: "", phone: "+60 3-8765 4321", category: "Facility" },
+      { name: "Sports Complex", role: "Indoor courts & gym", department: "North Campus", email: "sports@tujumiat.edu", phone: "+60 3-9999 1111", category: "Facility" },
+
+      // ---- Clubs ----
+      { name: "Robotics Club", role: "Meets Wed 5pm, Room B12", department: "Student Activities", email: "robotics@tujumiat.edu", phone: "", category: "Club" },
+      { name: "Debate Society", role: "Meets Fri 4pm, Room A7", department: "Student Activities", email: "debate@tujumiat.edu", phone: "", category: "Club" },
+      { name: "Environmental Club", role: "Meets Tue 6pm, Room C3", department: "Student Activities", email: "eco@tujumiat.edu", phone: "", category: "Club" },
+    ];
+    /* ===================================================== */
+
+    const grid = document.getElementById("grid");
+    const searchInput = document.getElementById("search");
+    const tabsEl = document.getElementById("tabs");
+    const countEl = document.getElementById("count");
+
+    let activeCategory = "";
+
+    function render() {
+      const q = searchInput.value.toLowerCase().trim();
+
+      const filtered = entries.filter(e => {
+        const matchesCat = !activeCategory || e.category === activeCategory;
+        const haystack = (e.name + " " + e.role + " " + e.department).toLowerCase();
+        const matchesText = !q || haystack.includes(q);
+        return matchesCat && matchesText;
+      });
+
+      countEl.textContent = `Showing ${filtered.length} of ${entries.length} entries`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty">No entries match your search.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(e => `
+        <div class="entry">
+          <h3>${esc(e.name)}</h3>
+          <div class="role">${esc(e.role)}</div>
+          <div class="meta">
+            ${e.email ? `<div>✉️ <a href="mailto:${esc(e.email)}">${esc(e.email)}</a></div>` : ""}
+            ${e.phone ? `<div>📞 ${esc(e.phone)}</div>` : ""}
+            ${e.department ? `<div>🏛️ ${esc(e.department)}</div>` : ""}
+          </div>
+          <span class="badge">${esc(e.category)}</span>
+        </div>
+      `).join("");
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[c]));
+    }
+
+    searchInput.addEventListener("input", render);
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.cat;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
